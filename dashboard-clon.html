@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+<!-- header -->
+<h1 class="font-bold text-xl">Dashboard</h1>
+<p class="text-gray-500 mb-6">Bienvenido de nuevo, admin.</p>
+
+<!-- cards de stats -->
+<div class="grid grid-cols-4 gap-4 mb-6">
+
+  <div class="bg-white rounded p-4 shadow">
+    <div class="flex justify-between">
+      <p class="text-sm text-gray-500">Usuarios Totales</p>
+      <p class="text-xs bg-green-100 text-green-600 px-2 rounded">+12%</p>
+    </div>
+    <p class="font-bold text-xl">8,249</p>
+    <p class="text-xs text-gray-400">Aumentó 1,093 esta semana</p>
+  </div>
+
+  <div class="bg-white p-4 shadow rounded">
+    <div class="flex justify-between">
+      <p class="text-gray-500 text-sm">Ingresos</p>
+      <p class="text-green-600 bg-green-100 text-xs rounded px-2">+8%</p>
+    </div>
+    <p class="text-xl font-bold">$24,780</p>
+    <p class="text-gray-400 text-xs">$2,567 más que el mes pasado</p>
+  </div>
+
+  <div class="rounded bg-white shadow p-4">
+    <div class="justify-between flex">
+      <p class="text-gray-500 text-sm">Sesiones Activas</p>
+      <p class="bg-red-100 text-red-600 text-xs px-2 rounded">-3%</p>
+    </div>
+    <p class="text-xl font-bold">1,342</p>
+    <p class="text-xs text-gray-400">42 menos que ayer</p>
+  </div>
+
+  <div class="bg-white rounded shadow p-4">
+    <div class="flex justify-between">
+      <p class="text-sm text-gray-500">Tasa de Conversión</p>
+      <p class="text-xs text-green-600 bg-green-100 px-2 rounded">+5%</p>
+    </div>
+    <p class="font-bold text-xl">24.8%</p>
+    <p class="text-gray-400 text-xs">1.2% más que el promedio</p>
+  </div>
+
+</div>
+
+<!-- cards de graficas -->
+<div class="grid grid-cols-2 gap-4">
+
+  <div class="bg-white p-4 rounded shadow">
+    <p class="font-bold mb-2 text-sm">Crecimiento de Usuarios</p>
+    <div style="height:250px">
+      <canvas id="lineChart"></canvas>
+    </div>
+  </div>
+
+  <div class="bg-white p-4 shadow rounded">
+    <p class="text-sm font-bold mb-2">Ingresos Mensuales</p>
+    <div style="height: 250px;">
+      <canvas id="barChart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Datos para la gráfica de línea
+  const lineCtx = document.getElementById('lineChart').getContext('2d');
+  const lineChart = new Chart(lineCtx, {
+    type: 'line',
+    data: {
+      labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+      datasets: [{
+        label: 'Usuarios 2024',
+        data: [5000, 5500, 6000, 6200, 6800, 7200, 7500, 8000, 8249, 8500, 8800, 9100],
+        borderColor: 'rgb(59, 130, 246)',
+        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+        tension: 0.3,
+        fill: true
+      }, {
+        label: 'Usuarios 2023',
+        data: [4000, 4200, 4500, 4800, 5100, 5400, 5600, 5900, 6200, 6500, 6800, 7000],
+        borderColor: 'rgb(107, 114, 128)',
+        backgroundColor: 'rgba(107, 114, 128, 0.1)',
+        tension: 0.3,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'top',
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+
+  // Datos para la gráfica de barras
+  const barCtx = document.getElementById('barChart').getContext('2d');
+  const barChart = new Chart(barCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+      datasets: [{
+        label: 'Ingresos 2024 ($)',
+        data: [15000, 16500, 18000, 19500, 21000, 22500, 23000, 24000, 24780, 26000, 27500, 29000],
+        backgroundColor: 'rgba(59, 130, 246, 0.8)'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'top',
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
